@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Appointment System</title>
+
+    <style>
+
+        /* =========================
+           GENERAL PAGE
+           ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #eaf7f8;
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           HEADER
+           ========================= */
+
+        header {
+            background-color: #087f8c;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 17px;
+        }
+
+
+        /* =========================
+           NAVIGATION
+           ========================= */
+
+        nav {
+            background-color: #05616b;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #c8ffff;
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           MAIN SECTIONS
+           ========================= */
+
+        section {
+            width: 88%;
+            margin: 25px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            color: #087f8c;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            color: #05616b;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+
+        /* =========================
+           HOSPITAL IMAGE
+           ========================= */
+
+        .hospital-image {
+            display: block;
+            width: 55%;
+            max-width: 600px;
+            margin: 20px auto;
+            border-radius: 12px;
+            border: 3px solid #087f8c;
+        }
+
+
+        /* =========================
+           BUTTON / LINK
+           ========================= */
+
+        .main-link {
+            display: block;
+            width: fit-content;
+            margin: 20px auto 5px;
+            padding: 10px 20px;
+            background-color: #087f8c;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .main-link:hover {
+            background-color: #05616b;
+        }
+
+
+        /* =========================
+           SERVICES
+           ========================= */
+
+        .services {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .service-box {
+            width: 32%;
+            padding: 18px;
+            background-color: #eefafa;
+            border-left: 5px solid #087f8c;
+            border-radius: 8px;
+        }
+
+        .service-box h3 {
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           TABLE
+           ========================= */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #555;
+        }
+
+        th {
+            background-color: #087f8c;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2fafa;
+        }
+
+
+        /* =========================
+           DESCRIPTION LIST
+           ========================= */
+
+        dl {
+            margin-top: 10px;
+        }
+
+        dt {
+            color: #087f8c;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        dd {
+            margin-left: 25px;
+        }
+
+
+        /* =========================
+           ORDERED / UNORDERED LIST
+           ========================= */
+
+        ol,
+        ul {
+            margin-left: 30px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        ul {
+            list-style-type: circle;
+        }
+
+
+        /* =========================
+           REGISTRATION FORM
+           ========================= */
+
+        fieldset {
+            padding: 20px;
+            border: 1px solid #087f8c;
+            border-radius: 8px;
+        }
+
+        legend {
+            color: #087f8c;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        input:focus {
+            outline: none;
+            border: 2px solid #087f8c;
+        }
+
+        .submit-button {
+            width: auto;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: #087f8c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background-color: #05616b;
+        }
+
+
+        /* =========================
+           CONTACT
+           ========================= */
+
+        .contact-details {
+            text-align: center;
+        }
+
+        .contact-details p {
+            text-align: center;
+        }
+
+        .contact-details a {
+            color: #087f8c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           FOOTER
+           ========================= */
+
+        footer {
+            background-color: #05616b;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            text-align: center;
+            margin: 5px;
+        }
+
+
+        /* =========================
+           RESPONSIVE DESIGN
+           ========================= */
+
+        @media screen and (max-width: 768px) {
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            nav a {
+                display: block;
+                margin: 8px;
+            }
+
+            section {
+                width: 94%;
+                padding: 18px;
+            }
+
+            .hospital-image {
+                width: 90%;
+            }
+
+            .services {
+                display: block;
+            }
+
+            .service-box {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th,
+            td {
+                padding: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER SECTION
+         ========================= -->
+
+    <header id="top">
+
+        <h1>Medical Appointment System</h1>
+
+        <p>
+            Your Health, Our Priority
+        </p>
+
+    </header>
+
+
+    <!-- =========================
+         NAVIGATION SECTION
+         ========================= -->
+
+    <nav>
+
+        <a href="#about">About</a>
+
+        <a href="#services">Services</a>
+
+        <a href="#doctors">Doctors</a>
+
+        <a href="#registration">Registration</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- =========================
+         ABOUT SECTION
+         ========================= -->
+
+    <section id="about">
+
+        <h2>About Our Hospital</h2>
+
+        <p>
+            Welcome to our Medical Appointment System.
+            Our system helps patients book appointments with
+            experienced doctors in a simple and convenient way.
+        </p>
+
+        <p>
+            Patients can check doctor availability, learn about
+            our medical services and register for an appointment.
+        </p>
+
+        <a class="main-link"
+           href="https://www.who.int/"
+           target="_blank">
+
+            Visit World Health Organization
+
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         HOSPITAL IMAGE SECTION
+         ========================= -->
+
+    <section>
+
+        <h2>Our Hospital</h2>
+
+        <a href="https://www.who.int/"
+           target="_blank">
+
+            <img class="hospital-image"
+                 src="hospital1.jpg"
+                 alt="Hospital Building">
+
+        </a>
+
+        <p>
+            Our hospital provides quality healthcare services
+            with experienced doctors, trained staff and modern
+            medical facilities.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         SERVICES SECTION
+         ========================= -->
+
+    <section id="services">
+
+        <h2>Our Services</h2>
+
+        <div class="services">
+
+            <div class="service-box">
+
+                <h3>Doctor Consultation</h3>
+
+                <p>
+                    Consult experienced doctors for general
+                    and specialist medical needs.
+                </p>
+
+            </div>
+
+
+            <div class="service-box">
+
+                <h3>Laboratory</h3>
+
+                <p>
+                    Basic laboratory and diagnostic services
+                    are available for patients.
+                </p>
+
+            </div>
+
+
+            <div class="service-box">
+
+                <h3>Emergency Care</h3>
+
+                <p>
+                    Emergency healthcare assistance is
+                    available for urgent medical situations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         DOCTOR SECTION
+         ========================= -->
+
+    <section id="doctors">
+
+        <h2>Available Doctors</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Doctor</th>
+
+                <th>Specialization</th>
+
+                <th>Available Time</th>
+
+            </tr>
+
+            <tr>
+
+                <td>Dr. John</td>
+
+                <td>Cardiologist</td>
+
+                <td>9 AM - 12 PM</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Dr. Emily</td>
+
+                <td>Dermatologist</td>
+
+                <td>1 PM - 4 PM</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Dr. David</td>
+
+                <td>Orthopedic</td>
+
+                <td>5 PM - 8 PM</td>
+
+            </tr>
+
+        </table>
+
+    </section>
+
+
+    <!-- =========================
+         MEDICAL TERMS SECTION
+         ========================= -->
+
+    <section>
+
+        <h2>Medical Terms</h2>
+
+        <dl>
+
+            <dt>Appointment</dt>
+
+            <dd>
+                A scheduled meeting between a patient and a doctor.
+            </dd>
+
+            <dt>Consultation</dt>
+
+            <dd>
+                A discussion between a patient and a healthcare professional.
+            </dd>
+
+            <dt>Prescription</dt>
+
+            <dd>
+                Instructions provided by a doctor for medicines or treatment.
+            </dd>
+
+        </dl>
+
+    </section>
+
+
+    <!-- =========================
+         APPOINTMENT STEPS
+         ========================= -->
+
+    <section>
+
+        <h2>Steps to Book an Appointment</h2>
+
+        <ol>
+
+            <li>Create an account.</li>
+
+            <li>
+                Select a doctor.
+
+                <ol>
+
+                    <li>Check specialization.</li>
+
+                    <li>Check availability.</li>
+
+                </ol>
+
+            </li>
+
+            <li>Choose a suitable date.</li>
+
+            <li>Enter patient details.</li>
+
+            <li>Confirm the appointment.</li>
+
+        </ol>
+
+    </section>
+
+
+    <!-- =========================
+         FACILITIES SECTION
+         ========================= -->
+
+    <section>
+
+        <h2>Hospital Facilities</h2>
+
+        <ul>
+
+            <li>
+                Consultation
+
+                <ul>
+
+                    <li>General Physician</li>
+
+                    <li>Specialist Doctors</li>
+
+                </ul>
+
+            </li>
+
+            <li>
+                Laboratory
+
+                <ul>
+
+                    <li>Blood Test</li>
+
+                    <li>Urine Test</li>
+
+                </ul>
+
+            </li>
+
+            <li>Pharmacy Services</li>
+
+            <li>Emergency Services</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- =========================
+         PATIENT REGISTRATION
+         ========================= -->
+
+    <section id="registration">
+
+        <h2>Patient Registration</h2>
+
+        <form action="#" method="get">
+
+            <fieldset>
+
+                <legend>Patient Details</legend>
+
+
+                <label for="fullName">
+                    Full Name
+                </label>
+
+                <input type="text"
+                       id="fullName"
+                       placeholder="Enter your full name"
+                       minlength="3"
+                       maxlength="30"
+                       required>
+
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       required>
+
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input type="password"
+                       id="password"
+                       placeholder="Create a password"
+                       required>
+
+
+                <label for="phone">
+                    Phone Number
+                </label>
+
+                <input type="tel"
+                       id="phone"
+                       placeholder="Enter your phone number"
+                       required>
+
+
+                <label for="age">
+                    Age
+                </label>
+
+                <input type="number"
+                       id="age"
+                       min="1"
+                       max="120"
+                       placeholder="Enter your age"
+                       required>
+
+
+                <label for="dob">
+                    Date of Birth
+                </label>
+
+                <input type="date"
+                       id="dob"
+                       required>
+
+
+                <input class="submit-button"
+                       type="submit"
+                       value="Register">
+
+            </fieldset>
+
+        </form>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT SECTION
+         ========================= -->
+
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <div class="contact-details">
+
+            <p>
+                <strong>Phone:</strong>
+
+                <a href="tel:+918438664587">
+                    +91 84386 64587
+                </a>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+
+                <a href="mailto:roshanimmanuel.work@gmail.com">
+                    roshanimmanuel.work@gmail.com
+                </a>
+            </p>
+
+            <p>
+                ABC Medical Hospital,
+                Coimbatore, Tamil Nadu, India.
+            </p>
+
+            <p>
+                <a href="#top">
+                    Back to Top
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER SECTION
+         ========================= -->
+
+    <footer>
+
+        <p>
+            Medical Appointment System
+        </p>
+
+        <p>
+            © 2026 All Rights Reserved
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
